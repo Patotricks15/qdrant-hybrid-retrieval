@@ -1,19 +1,13 @@
 """Independent Qdrant research pilot."""
 from __future__ import annotations
 import argparse
-import os
-import re
-import subprocess
-import time
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.stats import spearmanr
 from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.linear_model import LogisticRegression
-from common import SEED, api, collection, load_data, metrics, overlap, search, wait_indexed, write_result
+from common import collection, load_data, metrics, search, write_result
 
 
 def plot_rows(rows, x, ys, output, xlabel):
@@ -27,7 +21,7 @@ def plot_rows(rows, x, ys, output, xlabel):
     plt.close(fig)
 
 
-def hybrid(data, output):
+def lexical_rankings(data, limit=100):
     docs = [f'{r.get("title", "")} {r["text"]}' for r in data["corpus"]]
     queries = [r["text"] for r in data["queries"]]
     vectorizer = CountVectorizer(lowercase=True, token_pattern=r"(?u)\b\w+\b", binary=False)
@@ -44,19 +38,30 @@ def hybrid(data, output):
         weighted.data[start:end] = idf[weighted.indices[start:end]] * (tf * (k1 + 1)) / (
             tf + k1 * (1 - b + b * lengths[i] / lengths.mean()))
     lexical_scores = (q @ weighted.T).toarray()
+    rankings = []
+    for i in range(len(queries)):
+        lexical = np.flatnonzero(lexical_scores[i] > 0)
+        lexical = lexical[np.argsort(-lexical_scores[i, lexical], kind="stable")][:limit]
+        rankings.append([(int(j), float(lexical_scores[i, j])) for j in lexical])
+    return rankings
+
+
+def rrf(rankings, *, k=60, depth=100):
+    scores = {}
+    for ranking in rankings:
+        for position, (doc, _) in enumerate(ranking[:depth], start=1):
+            scores[doc] = scores.get(doc, 0.0) + 1.0 / (k + position)
+    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+
+
+def hybrid(data, output):
+    lexical = lexical_rankings(data)
     with collection(data["docs"]) as name:
         dense, _ = search(name, data["vectors"], limit=100, exact=True)
     rows = []
     methods = {}
-    for i, dense_row in enumerate(dense):
-        lexical = np.flatnonzero(lexical_scores[i] > 0)
-        lexical = lexical[np.argsort(-lexical_scores[i, lexical], kind="stable")][:100]
-        lex_row = [(int(j), float(lexical_scores[i, j])) for j in lexical]
-        scores = {}
-        for ranking in (dense_row, lex_row):
-            for position, (doc, _) in enumerate(ranking, start=1):
-                scores[doc] = scores.get(doc, 0.0) + 1.0 / (60 + position)
-        fusion = sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+    for dense_row, lex_row in zip(dense, lexical, strict=True):
+        fusion = rrf((dense_row, lex_row))
         for key, ranking in (("dense", dense_row), ("bm25", lex_row), ("rrf", fusion)):
             methods.setdefault(key, []).append(ranking[:10])
     for key, found in methods.items():

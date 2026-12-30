@@ -2,3 +2,5 @@ data/
 __pycache__/
 .venv/
 reproduced-results/
+.research-compute.lock
+results-reproduced/

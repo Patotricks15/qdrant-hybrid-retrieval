@@ -1,0 +1,335 @@
+{
+  "description": "Exact Qdrant dense search, Python BM25 and Python RRF; document-level metrics at 10",
+  "bootstrap": {
+    "seed": 2026,
+    "resamples": 2000,
+    "method": "paired query percentile"
+  },
+  "server": {
+    "title": "qdrant - vector search engine",
+    "version": "1.21.0",
+    "commit": "59dc45d1027ff33546093a6448b28a53d719544b"
+  },
+  "python": "3.12.3",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "requests": "2.34.2"
+  },
+  "datasets": [
+    {
+      "dataset": "scifact",
+      "documents": 5183,
+      "queries": 300,
+      "embedding_metadata": {
+        "dataset": "scifact",
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+        "max_length": 256,
+        "pooling": "attention-mask mean, L2 normalized",
+        "torch_version": "2.15.0+cpu"
+      },
+      "embedding_file_sha256": "639bdd9c4fce1f6f4719883f65b7dd339b968f4c36ba8980c01d106c700435f5",
+      "dense_batch_seconds": 1.0643355040010647,
+      "rows": [
+        {
+          "method": "dense",
+          "ndcg10": 0.6450816521455776,
+          "ndcg10_ci95": [
+            0.599640740700688,
+            0.6920138287624825
+          ],
+          "recall10": 0.7833333333333333,
+          "recall10_ci95": [
+            0.737,
+            0.8280000000000001
+          ],
+          "ndcg10_delta_vs_dense": 0.0,
+          "ndcg10_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses_vs_dense": [
+            0,
+            300,
+            0
+          ]
+        },
+        {
+          "method": "bm25",
+          "ndcg10": 0.6634477520519497,
+          "ndcg10_ci95": [
+            0.6176333740844681,
+            0.7078222276418152
+          ],
+          "recall10": 0.7876111111111112,
+          "recall10_ci95": [
+            0.7401583333333334,
+            0.8324486111111111
+          ],
+          "ndcg10_delta_vs_dense": 0.018366099906372182,
+          "ndcg10_delta_ci95": [
+            -0.019166542075107422,
+            0.056349778359238135
+          ],
+          "wins_ties_losses_vs_dense": [
+            73,
+            161,
+            66
+          ]
+        },
+        {
+          "method": "rrf60",
+          "ndcg10": 0.680226006563042,
+          "ndcg10_ci95": [
+            0.6355999190681678,
+            0.7251626685067855
+          ],
+          "recall10": 0.813888888888889,
+          "recall10_ci95": [
+            0.7698319444444444,
+            0.856225
+          ],
+          "ndcg10_delta_vs_dense": 0.035144354417464344,
+          "ndcg10_delta_ci95": [
+            0.006447639264652496,
+            0.0626881921144993
+          ],
+          "wins_ties_losses_vs_dense": [
+            82,
+            182,
+            36
+          ]
+        },
+        {
+          "method": "rrf10",
+          "ndcg10": 0.6976615256641269,
+          "ndcg10_ci95": [
+            0.65292768028398,
+            0.7398862474671116
+          ],
+          "recall10": 0.8432222222222221,
+          "recall10_ci95": [
+            0.8006555555555556,
+            0.8823416666666668
+          ],
+          "ndcg10_delta_vs_dense": 0.05257987351854936,
+          "ndcg10_delta_ci95": [
+            0.02590468102197686,
+            0.07940245493894053
+          ],
+          "wins_ties_losses_vs_dense": [
+            79,
+            184,
+            37
+          ]
+        },
+        {
+          "method": "rrf120",
+          "ndcg10": 0.6776995125449168,
+          "ndcg10_ci95": [
+            0.6332137317589922,
+            0.7228564271509635
+          ],
+          "recall10": 0.8072222222222223,
+          "recall10_ci95": [
+            0.7631652777777778,
+            0.8500208333333332
+          ],
+          "ndcg10_delta_vs_dense": 0.0326178603993392,
+          "ndcg10_delta_ci95": [
+            0.003819715107917246,
+            0.059788321701544994
+          ],
+          "wins_ties_losses_vs_dense": [
+            80,
+            184,
+            36
+          ]
+        },
+        {
+          "method": "rrf60_depth20",
+          "ndcg10": 0.6911838427947691,
+          "ndcg10_ci95": [
+            0.6479980413962908,
+            0.733694783329723
+          ],
+          "recall10": 0.8393333333333333,
+          "recall10_ci95": [
+            0.7959833333333334,
+            0.8793375000000001
+          ],
+          "ndcg10_delta_vs_dense": 0.04610219064919155,
+          "ndcg10_delta_ci95": [
+            0.021867388153013378,
+            0.07112676178325404
+          ],
+          "wins_ties_losses_vs_dense": [
+            77,
+            185,
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "nfcorpus",
+      "documents": 3633,
+      "queries": 323,
+      "embedding_metadata": {
+        "dataset": "nfcorpus",
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "archive_sha256": "efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b",
+        "max_length": 256,
+        "pooling": "attention-mask mean, L2 normalized",
+        "torch_version": "2.15.0+cpu"
+      },
+      "embedding_file_sha256": "31315b0e96c08ccbc8349de4cdf57469b66bfd2c909454756eff3b415e373cb4",
+      "dense_batch_seconds": 1.3111153700010618,
+      "rows": [
+        {
+          "method": "dense",
+          "ndcg10": 0.3172591275177327,
+          "ndcg10_ci95": [
+            0.28468604957305094,
+            0.35303103959986454
+          ],
+          "recall10": 0.15498797328057845,
+          "recall10_ci95": [
+            0.12958783257322168,
+            0.1824728271050566
+          ],
+          "ndcg10_delta_vs_dense": 0.0,
+          "ndcg10_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses_vs_dense": [
+            0,
+            323,
+            0
+          ]
+        },
+        {
+          "method": "bm25",
+          "ndcg10": 0.30730990665647856,
+          "ndcg10_ci95": [
+            0.2734681208851212,
+            0.34198720195065085
+          ],
+          "recall10": 0.14863399056285717,
+          "recall10_ci95": [
+            0.12337512002335371,
+            0.1744905818488503
+          ],
+          "ndcg10_delta_vs_dense": -0.009949220861254068,
+          "ndcg10_delta_ci95": [
+            -0.0324739719369098,
+            0.01364222433891838
+          ],
+          "wins_ties_losses_vs_dense": [
+            98,
+            111,
+            114
+          ]
+        },
+        {
+          "method": "rrf60",
+          "ndcg10": 0.3443373888316185,
+          "ndcg10_ci95": [
+            0.3089567795749579,
+            0.37912633532601675
+          ],
+          "recall10": 0.16922541161316265,
+          "recall10_ci95": [
+            0.14240593437946386,
+            0.1973435309451241
+          ],
+          "ndcg10_delta_vs_dense": 0.027078261313885847,
+          "ndcg10_delta_ci95": [
+            0.010482783754019417,
+            0.04347889131877377
+          ],
+          "wins_ties_losses_vs_dense": [
+            126,
+            122,
+            75
+          ]
+        },
+        {
+          "method": "rrf10",
+          "ndcg10": 0.34721297687138714,
+          "ndcg10_ci95": [
+            0.31186527743226633,
+            0.38235331718359006
+          ],
+          "recall10": 0.17269795718424955,
+          "recall10_ci95": [
+            0.14620739088810852,
+            0.19995402164612147
+          ],
+          "ndcg10_delta_vs_dense": 0.029953849353654468,
+          "ndcg10_delta_ci95": [
+            0.015154539831565544,
+            0.04581486062876065
+          ],
+          "wins_ties_losses_vs_dense": [
+            118,
+            124,
+            81
+          ]
+        },
+        {
+          "method": "rrf120",
+          "ndcg10": 0.34322863282397137,
+          "ndcg10_ci95": [
+            0.3081563087503327,
+            0.3786174483373712
+          ],
+          "recall10": 0.1685728373327729,
+          "recall10_ci95": [
+            0.1413204364899809,
+            0.19640922075220235
+          ],
+          "ndcg10_delta_vs_dense": 0.025969505306238677,
+          "ndcg10_delta_ci95": [
+            0.009524325109545375,
+            0.04254203878680658
+          ],
+          "wins_ties_losses_vs_dense": [
+            127,
+            122,
+            74
+          ]
+        },
+        {
+          "method": "rrf60_depth20",
+          "ndcg10": 0.34355388403955545,
+          "ndcg10_ci95": [
+            0.3085012358999754,
+            0.37883993210486866
+          ],
+          "recall10": 0.17261265399493206,
+          "recall10_ci95": [
+            0.14557199700211526,
+            0.20056013491886893
+          ],
+          "ndcg10_delta_vs_dense": 0.026294756521822813,
+          "ndcg10_delta_ci95": [
+            0.011523724545521847,
+            0.041664554689390926
+          ],
+          "wins_ties_losses_vs_dense": [
+            115,
+            124,
+            84
+          ]
+        }
+      ]
+    }
+  ]
+}
